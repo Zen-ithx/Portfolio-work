@@ -1,0 +1,170 @@
+.linkWrapper {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.35rem 0.4rem;
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
+  perspective: 700px;
+  transform-style: preserve-3d;
+
+  /* --- TEXT (inactive/active) --- */
+  .labelStack {
+    position: relative;
+    display: inline-block;
+    line-height: 1;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: 800;
+    z-index: 3;
+  }
+  .labelNormal,
+  .labelActive {
+    display: block;
+    transition: opacity 100ms ease-out, transform 130ms cubic-bezier(0.25, 1.25, 0.4, 1);
+  }
+  .labelNormal {
+    color: #fff;
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  .labelActive {
+    position: absolute;
+    inset: 0;
+    color: #000;
+    opacity: 0;
+    transform: translateY(6px) scale(0.94);
+    pointer-events: none;
+  }
+
+  /* --- ICONS --- */
+  .imgWrapper {
+    position: relative;
+    width: 42px;
+    height: 42px;
+    z-index: 3;
+
+    img {
+      position: absolute;
+      inset: 0;
+      width: 42px;
+      height: 42px;
+      display: block;
+      transform-origin: center;
+      will-change: transform, opacity, filter;
+      transition: opacity 100ms ease-out, transform 130ms cubic-bezier(0.25, 1.25, 0.4, 1), filter 100ms ease-out;
+    }
+
+    .iconNormal {
+      opacity: 1;
+      transform: translateZ(0) scale(1) rotate(0deg);
+      filter: brightness(0) invert(1); /* white */
+    }
+    .iconActive {
+      opacity: 0;
+      transform: translateZ(0) scale(0.9) rotate(-6deg);
+      filter: brightness(0) saturate(1); /* black */
+    }
+  }
+
+  /* --- SHAPES --- */
+  .shapeWrapper {
+    position: absolute;
+    left: 50%;
+    top: calc(50% + 8px);
+    width: 140px;
+    height: 140px;
+    transform: translate(-50%, -50%) translateZ(0);
+    display: none;
+    pointer-events: none;
+    z-index: 1;
+    transform-style: preserve-3d;
+
+    svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .shape {
+      opacity: 0.85;
+      transform-origin: center;
+      filter: saturate(1.8) contrast(1.2);
+      will-change: transform;
+      mix-blend-mode: screen; /* overlap = white */
+    }
+
+    .cyanFill { transform: translateZ(6px) rotate(2deg) scale(1.04); }
+    .redFill  { transform: translateZ(-6px) rotate(-2deg) scale(1.02); }
+  }
+
+  /* --- HOVER / ACTIVE --- */
+  &:hover,
+  &:focus-visible {
+    .imgWrapper .iconNormal {
+      opacity: 0;
+      transform: scale(0.9) rotate(-6deg);
+    }
+    .imgWrapper .iconActive {
+      opacity: 1;
+      transform: scale(1.35) rotate(-6deg) translateY(-3px);
+      animation: pop 120ms cubic-bezier(0.2, 1.5, 0.4, 1) both;
+    }
+
+    .labelNormal {
+      opacity: 0;
+      transform: translateY(-6px) scale(0.94);
+    }
+    .labelActive {
+      opacity: 1;
+      transform: translateY(-4px) scale(1.22) rotate(-3deg);
+      animation: pop 120ms cubic-bezier(0.2, 1.5, 0.4, 1) both;
+    }
+
+    .shapeWrapper { display: block; }
+    .shapeWrapper .cyanFill { animation: jelly3d 470ms linear infinite alternate-reverse; }
+    .shapeWrapper .redFill  { animation: jelly3d 520ms linear infinite alternate; }
+  }
+
+  &:nth-child(odd):hover .shapeWrapper,
+  &:nth-child(odd):focus-visible .shapeWrapper {
+    animation: stageTilt 900ms ease-in-out infinite alternate;
+  }
+  &:nth-child(even):hover .shapeWrapper,
+  &:nth-child(even):focus-visible .shapeWrapper {
+    animation: stageTiltAlt 1100ms ease-in-out infinite alternate;
+  }
+
+  &:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(255,255,255,0.35);
+    border-radius: 8px;
+  }
+}
+
+/* --- KEYFRAMES --- */
+@keyframes pop {
+  0%   { transform: translateY(2px) scale(0.9) rotate(-8deg); opacity: 0.8; }
+  40%  { transform: translateY(-3px) scale(1.35) rotate(-3deg); opacity: 1; }
+  70%  { transform: translateY(-2px) scale(1.25) rotate(-1deg); }
+  100% { transform: translateY(-3px) scale(1.2) rotate(-2deg); }
+}
+
+@keyframes jelly3d {
+  0% { transform: translateZ(0) rotateX(0) rotateY(0) scale(1); }
+  50% { transform: translateZ(24px) rotateX(8deg) rotateY(-8deg) scaleX(1.18) scaleY(0.9); }
+  100% { transform: translateZ(0) rotateX(0) rotateY(0) scale(1); }
+}
+
+@keyframes stageTilt {
+  0%   { transform: translate(-50%, -50%) rotate(-6deg); }
+  100% { transform: translate(-50%, -50%) rotate(6deg); }
+}
+@keyframes stageTiltAlt {
+  0%   { transform: translate(-50%, -50%) rotate(5deg); }
+  100% { transform: translate(-50%, -50%) rotate(-5deg); }
+}

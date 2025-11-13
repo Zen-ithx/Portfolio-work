@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+  <!-- Sharp comic-ish splatter -->
+  <polygon
+    points="
+      220,120  340,80   520,110  700,60   900,120
+      980,240  940,340  1020,420 800,520  620,500
+      460,560  300,520  180,440  260,320
+    "
+    fill="#ff003e" />
+</svg>

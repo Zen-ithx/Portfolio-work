@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 1200 3200" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- soft, directional drop shadow -->
+    <filter id="pathShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="14" result="blur"/>
+      <feOffset in="blur" dx="0" dy="18" result="offset"/>
+      <feColorMatrix in="offset" type="matrix"
+        values="0 0 0 0 0
+                0 0 0 0 0
+                0 0 0 0 0
+                0 0 0 .55 0" result="shadow"/>
+      <feMerge>
+        <feMergeNode in="shadow"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <!-- jagged segment (re-used along a guide path) -->
+    <symbol id="chunk" viewBox="0 0 400 160" preserveAspectRatio="none">
+      <polygon
+        points="0,90 40,60 120,70 180,40 260,75 310,50 380,70 400,120 360,140 280,120 200,130 120,110 60,130 10,120"
+        fill="#ff003e"/>
+    </symbol>
+  </defs>
+
+  <!-- Build a long path from repeated jagged chunks, rotated slightly each time -->
+  <g filter="url(#pathShadow)" opacity="0.98">
+    <!-- top -->
+    <use href="#chunk" x="400" y="40"  width="420" height="160" transform="rotate(-6 610 120)"/>
+    <use href="#chunk" x="360" y="210" width="460" height="170" transform="rotate(4 590 295)"/>
+    <use href="#chunk" x="440" y="390" width="520" height="170" transform="rotate(-3 700 475)"/>
+    <use href="#chunk" x="300" y="570" width="540" height="170" transform="rotate(7 570 655)"/>
+    <use href="#chunk" x="420" y="760" width="520" height="170" transform="rotate(-5 680 845)"/>
+    <!-- mid -->
+    <use href="#chunk" x="260" y="950" width="560" height="170" transform="rotate(6 540 1035)"/>
+    <use href="#chunk" x="380" y="1140" width="520" height="170" transform="rotate(-4 640 1225)"/>
+    <use href="#chunk" x="220" y="1330" width="560" height="170" transform="rotate(5 500 1415)"/>
+    <use href="#chunk" x="380" y="1520" width="520" height="170" transform="rotate(-6 640 1605)"/>
+    <use href="#chunk" x="260" y="1710" width="560" height="170" transform="rotate(6 540 1795)"/>
+    <!-- lower -->
+    <use href="#chunk" x="420" y="1900" width="520" height="170" transform="rotate(-5 680 1985)"/>
+    <use href="#chunk" x="300" y="2090" width="560" height="170" transform="rotate(7 560 2175)"/>
+    <use href="#chunk" x="420" y="2280" width="520" height="170" transform="rotate(-6 680 2365)"/>
+    <use href="#chunk" x="260" y="2470" width="560" height="170" transform="rotate(6 540 2555)"/>
+    <use href="#chunk" x="380" y="2660" width="520" height="170" transform="rotate(-5 640 2745)"/>
+    <use href="#chunk" x="300" y="2850" width="560" height="170" transform="rotate(7 560 2935)"/>
+  </g>
+
+  <!-- tiny splats along the road for extra persona texture -->
+  <g fill="#ff003e" opacity="0.85" filter="url(#pathShadow)">
+    <polygon points="260,250 280,220 320,230 345,255 320,280 285,280"/>
+    <polygon points="880,1580 900,1560 940,1570 952,1600 920,1620 890,1610"/>
+    <polygon points="420,2340 450,2310 500,2325 520,2360 490,2380 450,2365"/>
+  </g>
+</svg>
